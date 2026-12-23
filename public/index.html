@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ResumeBloom - Online Resume Builder</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="logo">Resume<span>Bloom</span></div>
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#templates">Templates</a></li>
+        <li><a href="#builder">Build Resume</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#savedResumes">Saved Resumes</a></li>
+    </ul>
+    <a href="#builder" class="nav-btn">Get Started</a>
+</nav>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="small-title">BUILD YOUR FUTURE WITH CONFIDENCE</p>
+        <h1>Create a Resume That <span>Gets You Hired!</span></h1>
+        <p class="hero-description">
+            Design a professional resume in minutes.
+            Choose beautiful templates, add your information
+            and download your resume easily.
+        </p>
+        <a href="#builder" class="primary-btn">Create My Resume →</a>
+    </div>
+    <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1586281380349-632531db7ed4?w=800"
+             alt="Professional resume workspace">
+    </div>
+</section>
+
+<section class="features">
+    <h2>Why Choose ResumeBloom?</h2>
+    <div class="feature-container">
+        <div class="feature-card">
+            <div class="feature-icon">✦</div>
+            <h3>Easy to Use</h3>
+            <p>Create resumes easily without technical knowledge.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">🎨</div>
+            <h3>Beautiful Templates</h3>
+            <p>Choose attractive and professional resume designs.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📄</div>
+            <h3>PDF Download</h3>
+            <p>Print your completed resume or save it as a PDF.</p>
+        </div>
+    </div>
+</section>
+
+<section class="templates" id="templates">
+    <h2>Choose Your Resume Template</h2>
+    <p class="section-description">Select a design that matches your personality.</p>
+
+    <div class="template-container">
+        <div class="template-card">
+            <div class="template-sample classic">
+                <h3>John Smith</h3><hr>
+                <p>Professional Summary</p>
+                <p>Education</p><p>Experience</p><p>Skills</p>
+            </div>
+            <h3>Classic Template</h3>
+            <button type="button" onclick="selectTemplate('classic')">Select Template</button>
+        </div>
+
+        <div class="template-card">
+            <div class="template-sample modern">
+                <h3>John Smith</h3><hr>
+                <p>Professional Summary</p>
+                <p>Education</p><p>Experience</p><p>Skills</p>
+            </div>
+            <h3>Modern Template</h3>
+            <button type="button" onclick="selectTemplate('modern')">Select Template</button>
+        </div>
+
+        <div class="template-card">
+            <div class="template-sample creative">
+                <h3>John Smith</h3><hr>
+                <p>Professional Summary</p>
+                <p>Education</p><p>Experience</p><p>Skills</p>
+            </div>
+            <h3>Creative Template</h3>
+            <button type="button" onclick="selectTemplate('creative')">Select Template</button>
+        </div>
+    </div>
+</section>
+
+<section class="saved-resumes" id="savedResumes">
+    <h2>My Saved Resumes</h2>
+    <p class="section-description">
+        View, edit or delete your previously saved resumes.
+    </p>
+
+    <button type="button" onclick="loadSavedResumes()">
+        Refresh Saved Resumes
+    </button>
+
+    <div id="savedResumesList">
+        <p>Loading saved resumes...</p>
+    </div>
+</section>
+
+
+<section class="builder" id="builder">
+    <h2>Create Your Professional Resume</h2>
+    <p class="section-description">
+        Fill in your details and see your resume instantly.
+    </p>
+
+    <div class="builder-container">
+
+        <div class="form-container">
+            <form id="resumeForm" novalidate>
+
+                <h3>1. Personal Information</h3>
+
+                <label>Full Name *</label>
+                <input type="text" id="fullName" maxlength="100"
+                       placeholder="Enter your full name" required>
+
+                <label>Job Title *</label>
+                <input type="text" id="jobTitle" maxlength="100"
+                       placeholder="Example: Web Developer" required>
+
+                <label>Email *</label>
+                <input type="email" id="email"
+                       placeholder="Enter your email" required>
+
+                <label>Phone Number *</label>
+                <input type="tel" id="phone"
+                       placeholder="+91 9876543210" required>
+
+                <label>Location *</label>
+                <input type="text" id="location"
+                       placeholder="City, Country" required>
+
+                <label>Profile Photo URL (optional)</label>
+                <input type="url" id="profilePhoto"
+                       placeholder="https://example.com/photo.jpg">
+
+                <h3>2. Professional Summary</h3>
+                <textarea id="summary" rows="4"
+                    placeholder="Write a short professional introduction..." required></textarea>
+
+                <h3>3. Career Objective</h3>
+                <textarea id="careerObjective" rows="4"
+                    placeholder="Describe your career goals and what you aim to achieve..."></textarea>
+
+                <h3>4. Education</h3>
+                <div id="educationContainer">
+                    <div class="entry education-entry">
+                        <input type="text" class="qualification"
+                               placeholder="Degree / Qualification">
+                        <input type="text" class="institution"
+                               placeholder="College / University">
+                        <input type="text" class="eduYear"
+                               placeholder="Year / Duration">
+                    </div>
+                </div>
+                <button type="button" class="add-btn" onclick="addEducation()">
+                    + Add Education
+                </button>
+
+                <h3>5. Social and Professional Links</h3>
+                <label>LinkedIn URL</label>
+                <input type="url" id="linkedin" placeholder="https://linkedin.com/in/yourname">
+
+                <label>GitHub URL</label>
+                <input type="url" id="github" placeholder="https://github.com/yourname">
+
+                <label>Portfolio / Personal Website</label>
+                <input type="url" id="portfolio" placeholder="https://yourwebsite.com">
+
+                <h3>6. Interests and Hobbies</h3>
+                <textarea id="interests" rows="3"
+                    placeholder="Example: Reading, coding, photography, sports..."></textarea>
+
+                <h3>7. Projects</h3>
+                <div id="projectsContainer">
+                    <div class="entry project-entry">
+                        <input type="text" class="projectName" placeholder="Project Name">
+                        <input type="text" class="projectTech" placeholder="Technologies Used">
+                        <textarea class="projectDescription"
+                            placeholder="Describe your project"></textarea>
+                        <input type="url" class="projectLink"
+                            placeholder="Project URL (optional)">
+                    </div>
+                </div>
+                <button type="button" class="add-btn" onclick="addProject()">
+                    + Add Project
+                </button>
+
+                <h3>8. Activities</h3>
+                <div id="activitiesContainer">
+                    <div class="entry activity-entry">
+                        <input type="text" class="activityName"
+                            placeholder="Activity / Participation">
+                        <textarea class="activityDescription"
+                            placeholder="Describe your activity"></textarea>
+                    </div>
+                </div>
+                <button type="button" class="add-btn" onclick="addActivity()">
+                    + Add Activity
+                </button>
+
+                <h3>9. Achievements and Certifications</h3>
+                <div id="achievementsContainer">
+                    <div class="entry achievement-entry">
+                        <input type="text" class="achievementName"
+                            placeholder="Achievement / Certification">
+                        <input type="text" class="achievementYear"
+                            placeholder="Year">
+                        <textarea class="achievementDescription"
+                            placeholder="Details (optional)"></textarea>
+                    </div>
+                </div>
+                <button type="button" class="add-btn" onclick="addAchievement()">
+                    + Add Achievement
+                </button>
+
+                <h3>10. Languages Known</h3>
+                <textarea id="languages" rows="3"
+                    placeholder="Example: English - Fluent, Hindi - Intermediate"></textarea>
+
+                <h3>11. Skills</h3>
+                <textarea id="skills" rows="3"
+                    placeholder="HTML, CSS, JavaScript, Communication..."></textarea>
+
+                <h3>12. Work Experience</h3>
+                <div id="experienceContainer">
+                    <div class="entry experience-entry">
+                        <input type="text" class="role" placeholder="Job Role">
+                        <input type="text" class="company" placeholder="Company Name">
+                        <input type="text" class="duration" placeholder="Duration">
+                        <textarea class="responsibilities"
+                            placeholder="Describe your responsibilities"></textarea>
+                    </div>
+                </div>
+                <button type="button" class="add-btn" onclick="addExperience()">
+                    + Add Experience
+                </button>
+
+                <h3>13. Internships</h3>
+                <div id="internshipsContainer">
+                    <div class="entry internship-entry">
+                        <input type="text" class="internRole"
+                            placeholder="Internship Role">
+                        <input type="text" class="internCompany"
+                            placeholder="Organization Name">
+                        <input type="text" class="internDuration"
+                            placeholder="Duration">
+                        <textarea class="internDescription"
+                            placeholder="Describe your internship work"></textarea>
+                    </div>
+                </div>
+                <button type="button" class="add-btn" onclick="addInternship()">
+                    + Add Internship
+                </button>
+
+                <h3>Choose Resume Template</h3>
+                <select id="template">
+                    <option value="classic">Classic</option>
+                    <option value="modern">Modern</option>
+                    <option value="creative">Creative</option>
+                </select>
+
+                <button type="submit" class="save-btn">Save Resume</button>
+                <button type="button" class="download-btn" onclick="downloadResume()">
+                    Download Resume PDF
+                </button>
+
+            </form>
+        </div>
+
+        <div class="preview-container">
+            <h3>Live Resume Preview</h3>
+
+            <div id="resumePreview" class="resume-preview classic">
+
+                <div class="resume-header">
+                    <img id="previewPhoto" alt="Profile photo"
+                         style="display:none; max-width:100px; border-radius:50%;">
+                    <h1 id="previewName">Your Name</h1>
+                    <h3 id="previewJob">Your Job Title</h3>
+                    <p id="previewContact">Email | Phone | Location</p>
+                    <p id="previewLinks"></p>
+                </div>
+
+                <div class="resume-section">
+                    <h3>PROFESSIONAL SUMMARY</h3>
+                    <p id="previewSummary">Your professional summary will appear here.</p>
+                </div>
+
+                <div class="resume-section">
+                    <h3>CAREER OBJECTIVE</h3>
+                    <p id="previewCareerObjective"></p>
+                </div>
+
+                <div class="resume-section">
+                    <h3>EDUCATION</h3>
+                    <div id="previewEducation">Your education details will appear here.</div>
+                </div>
+
+                <div class="resume-section">
+                    <h3>PROJECTS</h3>
+                    <div id="previewProjects"></div>
+                </div>
+
+                <div class="resume-section">
+                    <h3>WORK EXPERIENCE</h3>
+                    <div id="previewExperience"></div>
+                </div>
+
+                <div class="resume-section">
+                    <h3>INTERNSHIPS</h3>
+                    <div id="previewInternships"></div>
+                </div>
+
+                <div class="resume-section">
+                    <h3>SKILLS</h3>
+                    <p id="previewSkills"></p>
+                </div>
+
+                <div class="resume-section">
+                    <h3>INTERESTS</h3>
+                    <p id="previewInterests"></p>
+                </div>
+
+                <div class="resume-section">
+                    <h3>ACTIVITIES</h3>
+                    <div id="previewActivities"></div>
+                </div>
+
+                <div class="resume-section">
+                    <h3>ACHIEVEMENTS AND CERTIFICATIONS</h3>
+                    <div id="previewAchievements"></div>
+                </div>
+
+                <div class="resume-section">
+                    <h3>LANGUAGES</h3>
+                    <p id="previewLanguages"></p>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="about" id="about">
+    <h2>About ResumeBloom</h2>
+    <p>
+        ResumeBloom is an online resume builder designed to help
+        students, freshers and professionals create attractive resumes.
+        Our platform provides professional templates, instant previews
+        and convenient PDF downloads.
+    </p>
+</section>
+
+<footer>
+    <h2>ResumeBloom</h2>
+    <p>Build your future. Create your success.</p>
+    <p>© 2026 ResumeBloom. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
