@@ -12,7 +12,10 @@ app.use(express.static(path.join(__dirname, "public")));
 
 const PORT = process.env.PORT || 3000;
 
-// Validate resume data before saving
+// ==========================================
+// VALIDATE RESUME DATA
+// ==========================================
+
 function validateResume(data) {
     const requiredFields = [
         "fullName",
@@ -99,7 +102,10 @@ function validateResume(data) {
     return null;
 }
 
-// Prepare data for MySQL
+// ==========================================
+// PREPARE DATA FOR MYSQL
+// ==========================================
+
 function prepareResume(data) {
     return [
         String(data.fullName).trim(),
@@ -128,7 +134,10 @@ function prepareResume(data) {
     ];
 }
 
-// Check server and database connection
+// ==========================================
+// HEALTH CHECK
+// ==========================================
+
 app.get("/api/health", async (req, res) => {
     try {
         await db.query("SELECT 1");
@@ -148,7 +157,10 @@ app.get("/api/health", async (req, res) => {
     }
 });
 
-// Save a new resume
+// ==========================================
+// SAVE A NEW RESUME
+// ==========================================
+
 app.post("/api/resumes", async (req, res) => {
     try {
         const errorMessage = validateResume(req.body);
@@ -190,7 +202,6 @@ app.post("/api/resumes", async (req, res) => {
             prepareResume(req.body)
         );
 
-        // Return both id and resumeId for frontend compatibility
         res.status(201).json({
             success: true,
             message: "Resume saved successfully!",
@@ -207,58 +218,22 @@ app.post("/api/resumes", async (req, res) => {
         });
     }
 });
-// Get all saved resumes
-app.get("/api/resumes", async (req, res) => {
-    try {
-        const [rows] = await db.execute(
-            `SELECT id, full_name, job_title, email, phone, template, created_at
-             FROM resumes
-             ORDER BY id DESC`
-        );
 
-        res.json({
-            success: true,
-            resumes: rows
-        });
-
-    } catch (error) {
-        console.error("Get All Resumes Error:", error);
-
-        res.status(500).json({
-            success: false,
-            message: "Unable to retrieve saved resumes."
-        });
-    }
-});
+// ==========================================
+// GET ALL SAVED RESUMES
+// ==========================================
 
 app.get("/api/resumes", async (req, res) => {
     try {
         const [rows] = await db.execute(`
-            SELECT id, full_name, job_title, email, phone,
-                   template, created_at
-            FROM resumes
-            ORDER BY id DESC
-        `);
-
-        res.json({
-            success: true,
-            resumes: rows
-        });
-    } catch (error) {
-        console.error("Get All Resumes Error:", error);
-
-        res.status(500).json({
-            success: false,
-            message: "Unable to retrieve saved resumes."
-        });
-    }
-});
-// Get all saved resumes
-app.get("/api/resumes", async (req, res) => {
-    try {
-        const [rows] = await db.execute(`
-            SELECT id, full_name, job_title, email, phone,
-                   template, created_at
+            SELECT
+                id,
+                full_name,
+                job_title,
+                email,
+                phone,
+                template,
+                created_at
             FROM resumes
             ORDER BY id DESC
         `);
@@ -273,12 +248,15 @@ app.get("/api/resumes", async (req, res) => {
 
         res.status(500).json({
             success: false,
-            message: error.message
+            message: "Unable to retrieve saved resumes."
         });
     }
 });
 
-// Retrieve a resume by ID
+// ==========================================
+// GET A RESUME BY ID
+// ==========================================
+
 app.get("/api/resumes/:id", async (req, res) => {
     try {
         const [rows] = await db.execute(
@@ -308,7 +286,10 @@ app.get("/api/resumes/:id", async (req, res) => {
     }
 });
 
-// Update an existing resume
+// ==========================================
+// UPDATE AN EXISTING RESUME
+// ==========================================
+
 app.put("/api/resumes/:id", async (req, res) => {
     try {
         const errorMessage = validateResume(req.body);
@@ -373,7 +354,10 @@ app.put("/api/resumes/:id", async (req, res) => {
     }
 });
 
-// Delete a resume
+// ==========================================
+// DELETE A RESUME
+// ==========================================
+
 app.delete("/api/resumes/:id", async (req, res) => {
     try {
         const [result] = await db.execute(
@@ -403,7 +387,16 @@ app.delete("/api/resumes/:id", async (req, res) => {
     }
 });
 
-// Start server
-app.listen(PORT, () => {
-    console.log(`Resume Builder running at http://localhost:${PORT}`);
-});
+// ==========================================
+// LOCAL SERVER AND VERCEL EXPORT
+// ==========================================
+
+if (require.main === module) {
+    app.listen(PORT, () => {
+        console.log(
+            `Resume Builder running at http://localhost:${PORT}`
+        );
+    });
+}
+
+module.exports = app;
